@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYNAMICS | Dynamics Enterprise Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        alabaster: '#F8FAFC',
+                        slateink: '#0F172A',
+                        corpblue: '#2563EB',
+                        corpteal: '#0D9488',
+                    },
+                    boxShadow: {
+                        enterprise: '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
+                        elevated: '0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-alabaster text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Subtle Architectural Dot Grid Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-[0.45]"
+         style="background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 28px 28px;">
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                  -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between min-h-[72px] py-2.5 gap-3">
+
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="navigateTo('portal')" class="flex items-center gap-3 text-left group focus:outline-none">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-blue-600 transition-colors">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                                <line x1="12" y1="22" x2="12" y2="12"></line>
+                                <polyline points="22 8.5 12 12 2 8.5"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg font-extrabold tracking-wider text-slate-900 uppercase">DYNAMICS</span>
+                                <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-widest bg-slate-100 text-slate-600 border border-slate-200 rounded">
+                                    Enterprise Portal
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 font-medium">Executive Governance &amp; Team Collaboration</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Navigation Links, Official Gmail & Active Session -->
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                    <nav class="hidden md:flex items-center gap-1 mr-1">
+                        <a href="#overview-section" onclick="navigateTo('portal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                            Overview
+                        </a>
+                        <a href="#services-section" onclick="navigateTo('portal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                            Services
+                        </a>
+                        <a href="#contact-section" onclick="navigateTo('portal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                            Contact
+                        </a>
+                    </nav>
+
+                    <!-- Official Gmail Pill -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/90">
+                        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                        <a href="mailto:japatihardik2@gmail.com" class="text-xs font-mono font-medium text-slate-800 hover:text-blue-600 transition-colors">
+                            japatihardik2@gmail.com
+                        </a>
+                        <button type="button" onclick="copyOfficialEmail()" title="Copy japatihardik2@gmail.com" class="p-1 text-slate-400 hover:text-slate-700 rounded transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Session Controls -->
+                    <div id="header-session-controls" class="hidden items-center gap-2">
+                        <span id="header-user-pill" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold"></span>
+                        <button type="button" onclick="signOutSession()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-xs font-medium transition-colors">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT AREA                                                   -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 flex-1">
+
+        <!-- =============================================================== -->
+        <!-- VIEW A: LANDING, METRICS, SERVICES, CONTACT & 3-FIELD AUTH     -->
+        <!-- =============================================================== -->
+        <section id="view-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14">
+
+            <!-- Hero + 3-Field Create Account / Member Sign In Grid -->
+            <div id="overview-section" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                <!-- Left Column (7 Cols): Executive Hero & Metrics -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-enterprise">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                        <span class="text-xs font-semibold text-slate-700 tracking-wide">DYNAMICS ENTERPRISE &bull; APPROVED TEAM ACCESS</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                            Structured Teams &amp; Clear Leadership for <span class="text-blue-600">Dynamics</span>.
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                            Request a member account in seconds. Once approved by the CEO and assigned to a team, collaborate with your Team Leader and Managers, share pictures, and exchange website code snippets.
+                        </p>
+                    </div>
+
+                    <!-- Executive Metrics -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-enterprise">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Governance</span>
+                                <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900">100% CEO Vetted</div>
+                            <p class="text-xs text-slate-500 mt-1">Pending accounts reviewed before team entry</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-enterprise">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Hierarchy</span>
+                                <i data-lucide="git-branch" class="w-4 h-4 text-teal-600"></i>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900">Teams &amp; Leaders</div>
+                            <p class="text-xs text-slate-500 mt-1">Named teams, leaders &amp; promoted managers</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-enterprise">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Workspace</span>
+                                <i data-lucide="code-2" class="w-4 h-4 text-blue-600"></i>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900">Chat &amp; Snippets</div>
+                            <p class="text-xs text-slate-500 mt-1">Messages, pictures &amp; copyable web snippets</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (5 Cols): Streamlined 3-Field Account & Status Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-elevated">
+
+                        <!-- Tabs -->
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6 gap-2">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900" id="auth-heading">Create Account</h2>
+                                <p class="text-xs text-slate-500 mt-0.5" id="auth-subheading">New accounts start as pending CEO approval.</p>
+                            </div>
+                            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70 shrink-0">
+                                <button type="button" id="btn-mode-signup" onclick="setAuthTab('signup')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all">
+                                    Create Account
+                                </button>
+                                <button type="button" id="btn-mode-signin" onclick="setAuthTab('signin')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 transition-all">
+                                    Sign In
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3-Field Create Account Form (Username, Gmail, Password) -->
+                        <form id="form-signup" onsubmit="handleCreateAccount(event)" class="space-y-4">
+                            <div>
+                                <label for="reg-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="at-sign" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="text" id="reg-username" required placeholder="Choose a username"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="reg-gmail" class="block text-xs font-semibold text-slate-700 mb-1.5">Gmail</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="email" id="reg-gmail" required placeholder="yourname@gmail.com"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="lock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="password" id="reg-password" required placeholder="Create a password"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 mt-2">
+                                <span>Submit for CEO Approval</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Member Sign In Form -->
+                        <form id="form-signin" onsubmit="handleMemberSignIn(event)" class="hidden space-y-4">
+                            <div>
+                                <label for="login-identifier" class="block text-xs font-semibold text-slate-700 mb-1.5">Username or Gmail</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="user" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="text" id="login-identifier" required placeholder="Enter username or Gmail"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i data-lucide="lock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="password" id="login-password" required placeholder="Enter your password"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 mt-2">
+                                <span>Sign In</span>
+                                <i data-lucide="log-in" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Validation / Error Alert -->
+                        <div id="auth-error-box" class="hidden mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+                        <!-- Pending / Rejected / Removed Status Screen -->
+                        <div id="auth-status-card" class="hidden mt-5 p-4 rounded-2xl border text-xs space-y-3"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services & Architecture Overview -->
+            <div id="services-section" class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">Services &amp; Architecture</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">How Dynamics Operates</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500">Clean team boundaries, clear leadership, and fast peer help.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-enterprise space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Approval &amp; Team Routing</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Every account starts in a pending queue until the CEO approves the member and assigns them to a dedicated team.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-enterprise space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                            <i data-lucide="crown" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Leaders &amp; Managers</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            The CEO creates named teams, assigns or transfers Team Leaders, and promotes or demotes Managers at any time.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-enterprise space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                            <i data-lucide="file-code" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Website Snippet Help</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Members post chat messages, upload UI pictures, and share website code snippets with one-click copy support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section Showing japatihardik2@gmail.com -->
+            <div id="contact-section" class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-enterprise flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <span class="text-xs font-mono uppercase tracking-wider text-teal-700 font-semibold">Direct Contact</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Official Dynamics Desk</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        Reach out directly to <span class="font-mono font-semibold text-slate-900">japatihardik2@gmail.com</span> for access questions or team updates.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="copyOfficialEmail()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy japatihardik2@gmail.com</span>
+                    </button>
+                    <a href="mailto:japatihardik2@gmail.com?subject=Dynamics%20Enterprise%20Portal" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Email Dynamics</span>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW B: APPROVED TEAM WORKSPACE                                -->
+        <!-- =============================================================== -->
+        <section id="view-workspace" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+
+            <!-- Welcome & Assigned Team Summary Banner -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-enterprise">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span id="ws-added-banner">You are added into this team</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="ws-team-heading">
+                            Core Platform
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            Chat with your team, upload pictures, and share website code snippets to help each other build.
+                        </p>
+                    </div>
+
+                    <!-- Team Name, Team Leader & Managers -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Team Name</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-900" id="ws-meta-team">Core Platform</div>
+                        </div>
+                        <div class="px-4 py-2.5 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                            <div class="text-[10px] font-mono uppercase tracking-wider text-blue-600">Team Leader</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-900" id="ws-meta-leader">Hardik</div>
+                        </div>
+                        <div class="px-4 py-2.5 rounded-2xl bg-teal-50/70 border border-teal-200/80">
+                            <div class="text-[10px] font-mono uppercase tracking-wider text-teal-700">Managers</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-900" id="ws-meta-managers">None assigned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace Body: Roster + Chat / Pictures / Website Snippets -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Roster Sidebar -->
+                <div class="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-5 shadow-enterprise space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
+                            <span>Team Members</span>
+                        </h2>
+                        <span id="ws-member-count" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono font-semibold">0</span>
+                    </div>
+                    <div id="ws-members-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Chat, Picture Sharing & Code Snippet Drawer -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl shadow-enterprise flex flex-col overflow-hidden">
+
+                    <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-200/80 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                                <i data-lucide="message-square" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Team Chat, Pictures &amp; Website Snippets</h3>
+                                <p class="text-xs text-slate-500">Ask for help, share pictures, or paste HTML/CSS/JS pieces</p>
+                            </div>
+                        </div>
+                        <button type="button" id="ws-ceo-clear-btn" onclick="clearActiveTeamChat()"
+                            class="hidden px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition-colors">
+                            Clear Chat
+                        </button>
+                    </div>
+
+                    <!-- Messages Feed -->
+                    <div id="ws-chat-feed" class="p-5 sm:p-6 space-y-5 max-h-[520px] overflow-y-auto bg-alabaster/60"></div>
+
+                    <!-- Staged Picture Preview -->
+                    <div id="staged-image-bar" class="hidden px-5 py-3 bg-blue-50/70 border-t border-blue-100 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <img id="staged-image-thumb" src="" alt="Uploaded preview" class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-white">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800" id="staged-image-name">image.png</div>
+                                <div class="text-[11px] text-slate-500">Picture attached to message</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearStagedImage()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-600 hover:text-rose-600 transition-colors">
+                            Remove
+                        </button>
+                    </div>
+
+                    <!-- Website Code Snippet Drawer -->
+                    <div id="ws-snippet-drawer" class="hidden px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="ws-snippet-input" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="code-2" class="w-4 h-4 text-blue-600"></i>
+                                <span>Website Code Snippet Drawer</span>
+                            </label>
+                            <button type="button" onclick="toggleSnippetDrawer(false)" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+                                Close Drawer
+                            </button>
+                        </div>
+                        <textarea id="ws-snippet-input" rows="4" placeholder="<div class=&quot;card&quot;>&#10;  <!-- Paste your website piece here for help -->&#10;</div>"
+                            class="w-full p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs border border-slate-700 focus:outline-none focus:border-blue-500"></textarea>
+                    </div>
+
+                    <!-- Composer -->
+                    <form onsubmit="handleSendTeamMessage(event)" class="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="ws-message-input" placeholder="Write a message to your team..."
+                                class="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 transition-all">
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="file" id="ws-image-input" accept="image/*" onchange="handleImageFileSelected(event)" class="hidden">
+
+                                <button type="button" onclick="document.getElementById('ws-image-input').click()"
+                                    class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                    <i data-lucide="image-plus" class="w-4 h-4 text-blue-600"></i>
+                                    <span>Picture</span>
+                                </button>
+
+                                <button type="button" onclick="toggleSnippetDrawer()"
+                                    class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-teal-600"></i>
+                                    <span>Code Snippet</span>
+                                </button>
+
+                                <button type="submit"
+                                    class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                    <span>Send</span>
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW C: CEO COMMAND DASHBOARD                                 -->
+        <!-- =============================================================== -->
+        <section id="view-ceo" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+            <!-- CEO Banner -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-elevated flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">CEO Command Dashboard</h1>
+                            <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-[11px] font-mono font-semibold">
+                                CEO Unlocked
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Executive Account: <span class="font-mono text-white">japatihardik2@gmail.com</span> &bull; Approve accounts, manage teams, leaders &amp; managers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="enterWorkspaceAsCeo()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>Open Team Workspace</span>
+                    </button>
+                    <button type="button" onclick="signOutSession()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+                        Lock Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. Pending CEO Approvals Queue -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-enterprise space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-5 h-5 text-blue-600"></i>
+                            <span>Pending CEO Approvals</span>
+                        </h2>
+                        <p class="text-xs text-slate-500">Approve a member, assign them to a team (optionally as Manager), or reject their request.</p>
+                    </div>
+                    <span id="ceo-pending-count" class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold self-start sm:self-auto">
+                        0 Pending
+                    </span>
+                </div>
+                <div id="ceo-pending-container" class="space-y-3"></div>
+            </div>
+
+            <!-- 2. Team Management: Create Teams, Switch Active Team, Assign/Transfer/Remove Leaders, Delete Teams -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-enterprise space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="folder-kanban" class="w-5 h-5 text-teal-600"></i>
+                            <span>Team Management &amp; Leadership</span>
+                        </h2>
+                        <p class="text-xs text-slate-500">Create named teams, switch the active team, assign/transfer/remove Team Leaders, or delete teams.</p>
+                    </div>
+                    <span id="ceo-team-count" class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-semibold self-start sm:self-auto">
+                        0 Teams
+                    </span>
+                </div>
+
+                <!-- Create Named Team Form -->
+                <form onsubmit="handleCreateNamedTeam(event)" class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Create New Team</div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                        <div class="md:col-span-5">
+                            <label for="ceo-create-team-name" class="block text-xs font-semibold text-slate-700 mb-1">Team Name</label>
+                            <input type="text" id="ceo-create-team-name" required placeholder="e.g., Backend Systems or Design Studio"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600">
+                        </div>
+                        <div class="md:col-span-4">
+                            <label for="ceo-create-team-leader" class="block text-xs font-semibold text-slate-700 mb-1">Team Leader</label>
+                            <select id="ceo-create-team-leader" onchange="handleNewTeamLeaderOption()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600">
+                                <option value="Hardik">Hardik (CEO)</option>
+                                <option value="__none__">No Leader Yet</option>
+                                <option value="__custom__">Custom Leader Name...</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-3">
+                            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Create Team</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="ceo-custom-leader-row" class="hidden pt-1">
+                        <label for="ceo-custom-leader-input" class="block text-xs font-semibold text-slate-700 mb-1">Custom Team Leader Name</label>
+                        <input type="text" id="ceo-custom-leader-input" placeholder="Enter leader name or @username"
+                            class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-600">
+                    </div>
+                </form>
+
+                <!-- Teams List -->
+                <div id="ceo-teams-container" class="space-y-3"></div>
+            </div>
+
+            <!-- 3. Full Member & Message Moderation -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- Approved Members: Move Team, Promote/Demote Manager, Make Leader, Remove -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-enterprise space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Member Roster &amp; Roles</h2>
+                            <p class="text-xs text-slate-500">Assign teams, promote or demote Managers, transfer leadership, or remove members.</p>
+                        </div>
+                        <span id="ceo-members-count" class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-mono font-bold">
+                            0 Members
+                        </span>
+                    </div>
+                    <div id="ceo-members-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Message Moderation & Demo Reset -->
+                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-enterprise space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Message Moderation</h2>
+                            <p class="text-xs text-slate-500">Delete individual messages or clear chat in the active team.</p>
+                        </div>
+                        <button type="button" onclick="clearActiveTeamChat()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition-colors">
+                            Clear Active Chat
+                        </button>
+                    </div>
+                    <div id="ceo-messages-container" class="space-y-2.5 max-h-[380px] overflow-y-auto"></div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500">Need to restore initial sample data?</span>
+                        <button type="button" onclick="resetPortalData()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                            Reset Sample Data
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER WITH BOTTOM-LEFT CEO PORTAL BUTTON                           -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 mt-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+
+                <!-- Bottom-Left CEO Portal Trigger -->
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-open-ceo-portal" onclick="openCeoModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 hover:bg-slate-900 border border-slate-200 hover:border-slate-900 text-slate-700 hover:text-white text-xs font-semibold transition-all shadow-2xs group">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-500 group-hover:text-teal-400 transition-colors"></i>
+                        <span>CEO Portal</span>
+                    </button>
+                    <span class="text-xs text-slate-400">Executive Access</span>
+                </div>
+
+                <!-- Right Brand & Contact -->
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-500">
+                    <span class="font-bold text-slate-900 tracking-wider uppercase">DYNAMICS</span>
+                    <span>&bull;</span>
+                    <a href="mailto:japatihardik2@gmail.com" class="font-mono text-slate-700 hover:text-blue-600 transition-colors">
+                        japatihardik2@gmail.com
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- CEO PASSWORD MODAL (Exact Case-Sensitive: Hardik.22.2.2013)        -->
+    <!-- =================================================================== -->
+    <div id="ceo-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ceo-modal-title">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-elevated space-y-6">
+
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-teal-400"></i>
+                    </div>
+                    <div>
+                        <h2 id="ceo-modal-title" class="text-lg font-bold text-slate-900">CEO Portal</h2>
+                        <p class="text-xs text-slate-500 font-mono">japatihardik2@gmail.com</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCeoModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitCeoPassword(event)" class="space-y-4">
+                <div>
+                    <label for="ceo-passcode-input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Enter CEO Password
+                    </label>
+                    <input type="password" id="ceo-passcode-input" required autocomplete="off" placeholder="Enter password..."
+                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 font-mono focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                </div>
+
+                <div id="ceo-modal-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                    Incorrect password. Please enter the exact CEO password to continue.
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeCeoModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" id="btn-unlock-ceo-portal" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+                        <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                        <span>Unlock CEO Portal</span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-elevated flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+            <span id="toast-message">Updated</span>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION STATE & CONTROLLERS (SINGLE-SOURCE, ZERO DUPLICATES)  -->
+    <!-- =================================================================== -->
+    <script>
+        const STORAGE_KEY = 'dynamics_enterprise_portal_state_v1';
+        const OFFICIAL_EMAIL = 'japatihardik2@gmail.com';
+        const CEO_PASSCODE = 'Hardik.22.2.2013';
+
+        function buildSeedState() {
+            return {
+                activeTeamId: 'team-core-platform',
+                session: null, // { role: 'ceo' | 'member', username: string }
+                teams: [
+                    {
+                        id: 'team-core-platform',
+                        name: 'Core Platform',
+                        leaderName: 'Hardik'
+                    },
+                    {
+                        id: 'team-ui-experience',
+                        name: 'UI & Experience',
+                        leaderName: '@aarav_dev'
+                    }
+                ],
+                users: [
+                    {
+                        username: 'aarav_dev',
+                        gmail: 'aarav.dynamics@gmail.com',
+                        password: 'Password@123',
+                        status: 'approved', // 'pending' | 'approved' | 'rejected' | 'removed'
+                        teamId: 'team-core-platform',
+                        isManager: true
+                    },
+                    {
+                        username: 'maya_ui',
+                        gmail: 'maya.dynamics@gmail.com',
+                        password: 'Password@123',
+                        status: 'approved',
+                        teamId: 'team-ui-experience',
+                        isManager: true
+                    },
+                    {
+                        username: 'rohan_web',
+                        gmail: 'rohan.dynamics@gmail.com',
+                        password: 'Password@123',
+                        status: 'pending',
+                        teamId: null,
+                        isManager: false
+                    }
+                ],
+                messages: [
+                    {
+                        id: 'msg-seed-1',
+                        teamId: 'team-core-platform',
+                        sender: 'Hardik',
+                        isLeader: true,
+                        time: '09:30 AM',
+                        text: 'Welcome to Core Platform. Post updates, share pictures, or drop website code snippets if you need help.',
+                        image: null,
+                        imageName: '',
+                        codeSnippet: ''
+                    },
+                    {
+                        id: 'msg-seed-2',
+                        teamId: 'team-ui-experience',
+                        sender: '@aarav_dev',
+                        isLeader: true,
+                        time: '10:05 AM',
+                        text: 'Welcome to UI & Experience! Share layout snippets or component screens here.',
+                        image: null,
+                        imageName: '',
+                        codeSnippet: ''
+                    }
+                ]
+            };
+        }
+
+        function loadPortalState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const seeded = buildSeedState();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+                    return seeded;
+                }
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') {
+                    return buildSeedState();
+                }
+                const teams = Array.isArray(parsed.teams) && parsed.teams.length > 0
+                    ? parsed.teams.map((t, idx) => ({
+                        id: String(t.id || `team-${idx + 1}`),
+                        name: String(t.name || 'Untitled Team'),
+                        leaderName: typeof t.leaderName === 'string' ? t.leaderName : 'Hardik'
+                    }))
+                    : buildSeedState().teams;
+
+                const activeTeamId = teams.some(t => t.id === parsed.activeTeamId)
+                    ? parsed.activeTeamId
+                    : teams[0].id;
+
+                const users = Array.isArray(parsed.users)
+                    ? parsed.users.map(u => ({
+                        username: String(u.username || '').trim(),
+                        gmail: String(u.gmail || '').trim().toLowerCase(),
+                        password: String(u.password || ''),
+                        status: ['pending', 'approved', 'rejected', 'removed'].includes(u.status) ? u.status : 'pending',
+                        teamId: u.teamId && teams.some(t => t.id === u.teamId) ? u.teamId : null,
+                        isManager: Boolean(u.isManager)
+                    }))
+                    : [];
+
+                const messages = Array.isArray(parsed.messages)
+                    ? parsed.messages.map((m, idx) => ({
+                        id: String(m.id || `msg-${idx + 1}`),
+                        teamId: teams.some(t => t.id === m.teamId) ? m.teamId : activeTeamId,
+                        sender: String(m.sender || 'Member'),
+                        isLeader: Boolean(m.isLeader),
+                        time: String(m.time || getCurrentTime()),
+                        text: String(m.text || ''),
+                        image: m.image || null,
+                        imageName: String(m.imageName || ''),
+                        codeSnippet: String(m.codeSnippet || '')
+                    }))
+                    : [];
+
+                return {
+                    activeTeamId,
+                    session: parsed.session && typeof parsed.session === 'object' ? parsed.session : null,
+                    teams,
+                    users,
+                    messages
+                };
+            } catch (err) {
+                console.error('Error loading portal state:', err);
+                return buildSeedState();
+            }
+        }
+
+        let portalState = loadPortalState();
+        let stagedImageDataUrl = null;
+        let stagedImageName = '';
+
+        function persistPortalState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(portalState));
+            } catch (err) {
+                console.error('Error saving portal state:', err);
+            }
+        }
+
+        function resetPortalData() {
+            portalState = buildSeedState();
+            persistPortalState();
+            showToast('Initial sample data restored.');
+            if (!document.getElementById('view-ceo').classList.contains('hidden')) {
+                renderCeoDashboard();
+            } else if (!document.getElementById('view-workspace').classList.contains('hidden')) {
+                renderTeamWorkspace();
+            } else {
+                renderPortalLanding();
+            }
+        }
+
+        function getActiveTeam() {
+            if (!Array.isArray(portalState.teams) || portalState.teams.length === 0) {
+                portalState.teams = [{ id: 'team-core-platform', name: 'Core Platform', leaderName: 'Hardik' }];
+                portalState.activeTeamId = 'team-core-platform';
+            }
+            const found = portalState.teams.find(t => t.id === portalState.activeTeamId);
+            return found || portalState.teams[0];
+        }
+
+        function getTeamLeaderDisplay(team) {
+            if (!team) return 'Hardik';
+            const trimmed = (team.leaderName || '').trim();
+            return trimmed ? trimmed : 'Unassigned';
+        }
+
+        function getTeamManagersDisplay(team) {
+            if (!team) return 'None assigned';
+            const mgrs = portalState.users
+                .filter(u => u.status === 'approved' && u.teamId === team.id && u.isManager)
+                .map(u => `@${u.username}`);
+            return mgrs.length > 0 ? mgrs.join(', ') : 'None assigned';
+        }
+
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(value) {
+            const div = document.createElement('div');
+            div.textContent = value == null ? '' : String(value);
+            return div.innerHTML;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            const label = document.getElementById('toast-message');
+            if (!toast || !label) return;
+            label.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function copyOfficialEmail() {
+            const temp = document.createElement('textarea');
+            temp.value = OFFICIAL_EMAIL;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Copied ${OFFICIAL_EMAIL}`);
+        }
+
+        // ===============================================================
+        // VIEW NAVIGATION & SESSION
+        // ===============================================================
+        function navigateTo(viewName) {
+            const portalView = document.getElementById('view-portal');
+            const workspaceView = document.getElementById('view-workspace');
+            const ceoView = document.getElementById('view-ceo');
+
+            portalView.classList.toggle('hidden', viewName !== 'portal');
+            workspaceView.classList.toggle('hidden', viewName !== 'workspace');
+            ceoView.classList.toggle('hidden', viewName !== 'ceo');
+
+            syncHeaderSession();
+
+            if (viewName === 'portal') renderPortalLanding();
+            if (viewName === 'workspace') renderTeamWorkspace();
+            if (viewName === 'ceo') renderCeoDashboard();
+
+            if (window.lucide) lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function syncHeaderSession() {
+            const wrap = document.getElementById('header-session-controls');
+            const pill = document.getElementById('header-user-pill');
+            if (!wrap || !pill) return;
+
+            if (!portalState.session) {
+                wrap.classList.add('hidden');
+                wrap.classList.remove('flex');
+                return;
+            }
+
+            wrap.classList.remove('hidden');
+            wrap.classList.add('flex');
+
+            if (portalState.session.role === 'ceo') {
+                pill.textContent = 'CEO Mode';
+                pill.className = 'px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold';
+            } else {
+                pill.textContent = `@${portalState.session.username}`;
+                pill.className = 'px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold';
+            }
+        }
+
+        function signOutSession() {
+            portalState.session = null;
+            persistPortalState();
+            navigateTo('portal');
+            showToast('Signed out.');
+        }
+
+        // ===============================================================
+        // 3-FIELD ACCOUNT CREATION & MEMBER SIGN-IN
+        // ===============================================================
+        function setAuthTab(mode) {
+            const signupForm = document.getElementById('form-signup');
+            const signinForm = document.getElementById('form-signin');
+            const signupBtn = document.getElementById('btn-mode-signup');
+            const signinBtn = document.getElementById('btn-mode-signin');
+            const heading = document.getElementById('auth-heading');
+            const subheading = document.getElementById('auth-subheading');
+
+            document.getElementById('auth-error-box').classList.add('hidden');
+            document.getElementById('auth-status-card').classList.add('hidden');
+
+            if (mode === 'signup') {
+                signupForm.classList.remove('hidden');
+                signinForm.classList.add('hidden');
+                signupBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all';
+                signinBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 transition-all';
+                heading.textContent = 'Create Account';
+                subheading.textContent = 'New accounts start as pending CEO approval.';
+            } else {
+                signupForm.classList.add('hidden');
+                signinForm.classList.remove('hidden');
+                signinBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all';
+                signupBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 transition-all';
+                heading.textContent = 'Member Sign In';
+                subheading.textContent = 'Sign in with your approved account to enter your team.';
+            }
+        }
+
+        function renderAccountStatusScreen(user) {
+            const card = document.getElementById('auth-status-card');
+            if (!card || !user) return;
+
+            if (user.status === 'pending') {
+                card.className = 'mt-5 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-950 text-xs space-y-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm flex items-center gap-1.5 text-amber-900">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                            <span>Pending CEO Approval</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-mono text-[10px] font-bold uppercase">Pending</span>
+                    </div>
+                    <p class="leading-relaxed text-amber-900/90">
+                        Your account <span class="font-bold">@${escapeHtml(user.username)}</span> (<span class="font-mono">${escapeHtml(user.gmail)}</span>) is waiting for CEO approval before entering a team.
+                    </p>
+                    <div class="pt-2 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span>Contact: <span class="font-mono font-semibold">${OFFICIAL_EMAIL}</span></span>
+                        <button type="button" onclick="openCeoModal()" class="font-semibold underline text-amber-950 hover:text-blue-700">
+                            CEO Portal
+                        </button>
+                    </div>
+                `;
+                card.classList.remove('hidden');
+            } else if (user.status === 'rejected' || user.status === 'removed') {
+                const statusTitle = user.status === 'rejected' ? 'Account Rejected' : 'Removed from Team';
+                card.className = 'mt-5 p-4 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-950 text-xs space-y-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm flex items-center gap-1.5 text-rose-900">
+                            <i data-lucide="shield-x" class="w-4 h-4 text-rose-600"></i>
+                            <span>${escapeHtml(statusTitle)}</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-rose-200/80 text-rose-900 font-mono text-[10px] font-bold uppercase">${escapeHtml(user.status)}</span>
+                    </div>
+                    <p class="leading-relaxed text-rose-900/90">
+                        Account <span class="font-bold">@${escapeHtml(user.username)}</span> (<span class="font-mono">${escapeHtml(user.gmail)}</span>) does not currently have active team access. Reach out to <a href="mailto:${OFFICIAL_EMAIL}" class="font-mono font-semibold underline">${OFFICIAL_EMAIL}</a> or re-apply below.
+                    </p>
+                    <div class="pt-2 border-t border-rose-200/80 flex flex-wrap items-center justify-between gap-2">
+                        <a href="mailto:${OFFICIAL_EMAIL}?subject=Dynamics%20Access%20Request%20-%20${encodeURIComponent(user.username)}" class="font-semibold underline text-rose-900">
+                            Email ${OFFICIAL_EMAIL}
+                        </a>
+                        <button type="button" onclick="reapplyForApproval('${escapeHtml(user.username)}')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-900 font-semibold hover:bg-rose-100 transition-colors">
+                            Re-Apply
+                        </button>
+                    </div>
+                `;
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function reapplyForApproval(username) {
+            const user = portalState.users.find(u => u.username === username);
+            if (!user) return;
+            user.status = 'pending';
+            user.teamId = null;
+            user.isManager = false;
+            persistPortalState();
+            document.getElementById('auth-error-box').classList.add('hidden');
+            renderAccountStatusScreen(user);
+            showToast(`Re-submitted @${user.username} for CEO approval.`);
+        }
+
+        function handleCreateAccount(event) {
+            event.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const gmail = document.getElementById('reg-gmail').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const errBox = document.getElementById('auth-error-box');
+
+            errBox.classList.add('hidden');
+            document.getElementById('auth-status-card').classList.add('hidden');
+
+            const existing = portalState.users.find(
+                u => u.username.toLowerCase() === username.toLowerCase() || u.gmail.toLowerCase() === gmail
+            );
+
+            if (existing) {
+                if (existing.status !== 'approved') {
+                    renderAccountStatusScreen(existing);
+                    return;
+                }
+                errBox.textContent = 'This username or Gmail is already approved. Switch to Sign In to enter your team.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const newUser = {
+                username,
+                gmail,
+                password,
+                status: 'pending',
+                teamId: null,
+                isManager: false
+            };
+
+            portalState.users.push(newUser);
+            portalState.session = null;
+            persistPortalState();
+            event.target.reset();
+            renderAccountStatusScreen(newUser);
+            showToast(`Account created for @${username}. Pending CEO approval.`);
+        }
+
+        function handleMemberSignIn(event) {
+            event.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const errBox = document.getElementById('auth-error-box');
+
+            errBox.classList.add('hidden');
+            document.getElementById('auth-status-card').classList.add('hidden');
+
+            const user = portalState.users.find(
+                u => (u.username.toLowerCase() === identifier || u.gmail.toLowerCase() === identifier) && u.password === password
+            );
+
+            if (!user) {
+                errBox.textContent = 'Invalid username/Gmail or password.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (user.status !== 'approved') {
+                renderAccountStatusScreen(user);
+                return;
+            }
+
+            const assignedTeam = portalState.teams.find(t => t.id === user.teamId) || getActiveTeam();
+            user.teamId = assignedTeam.id;
+            portalState.activeTeamId = assignedTeam.id;
+            portalState.session = { role: 'member', username: user.username };
+            persistPortalState();
+            event.target.reset();
+            navigateTo('workspace');
+            showToast(`Welcome to ${assignedTeam.name}, @${user.username}.`);
+        }
+
+        function renderPortalLanding() {
+            document.getElementById('auth-error-box').classList.add('hidden');
+            document.getElementById('auth-status-card').classList.add('hidden');
+        }
+
+        // ===============================================================
+        // CEO MODAL & CEO COMMAND DASHBOARD
+        // ===============================================================
+        function openCeoModal() {
+            if (portalState.session && portalState.session.role === 'ceo') {
+                navigateTo('ceo');
+                return;
+            }
+            const modal = document.getElementById('ceo-password-modal');
+            const input = document.getElementById('ceo-passcode-input');
+            const err = document.getElementById('ceo-modal-error');
+            if (!modal || !input || !err) return;
+
+            input.value = '';
+            err.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 40);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeCeoModal() {
+            const modal = document.getElementById('ceo-password-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function submitCeoPassword(event) {
+            event.preventDefault();
+            const input = document.getElementById('ceo-passcode-input');
+            const err = document.getElementById('ceo-modal-error');
+            if (!input || !err) return;
+
+            if (input.value === CEO_PASSCODE) {
+                err.classList.add('hidden');
+                closeCeoModal();
+                portalState.session = { role: 'ceo', username: 'Hardik' };
+                persistPortalState();
+                navigateTo('ceo');
+                showToast('CEO Portal unlocked.');
+            } else {
+                err.classList.remove('hidden');
+                input.focus();
+            }
+        }
+
+        function handleNewTeamLeaderOption() {
+            const select = document.getElementById('ceo-create-team-leader');
+            const customRow = document.getElementById('ceo-custom-leader-row');
+            if (!select || !customRow) return;
+            customRow.classList.toggle('hidden', select.value !== '__custom__');
+        }
+
+        function handleCreateNamedTeam(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('ceo-create-team-name');
+            const leaderSelect = document.getElementById('ceo-create-team-leader');
+            const customInput = document.getElementById('ceo-custom-leader-input');
+
+            const teamName = nameInput.value.trim();
+            if (!teamName) return;
+
+            let leaderName = 'Hardik';
+            if (leaderSelect.value === '__none__') {
+                leaderName = '';
+            } else if (leaderSelect.value === '__custom__') {
+                const customVal = customInput.value.trim();
+                if (!customVal) {
+                    showToast('Enter a custom Team Leader name.');
+                    customInput.focus();
+                    return;
+                }
+                leaderName = customVal;
+            } else {
+                leaderName = leaderSelect.value;
+            }
+
+            const newTeam = {
+                id: 'team-' + Date.now(),
+                name: teamName,
+                leaderName
+            };
+
+            portalState.teams.push(newTeam);
+            portalState.activeTeamId = newTeam.id;
+
+            portalState.messages.push({
+                id: 'msg-' + Date.now(),
+                teamId: newTeam.id,
+                sender: 'Hardik (CEO)',
+                isLeader: true,
+                time: getCurrentTime(),
+                text: `Created team "${newTeam.name}". Leader: ${getTeamLeaderDisplay(newTeam)}.`,
+                image: null,
+                imageName: '',
+                codeSnippet: ''
+            });
+
+            persistPortalState();
+            nameInput.value = '';
+            customInput.value = '';
+            leaderSelect.value = 'Hardik';
+            handleNewTeamLeaderOption();
+            renderCeoDashboard();
+            showToast(`Team "${newTeam.name}" created and set as active.`);
+        }
+
+        function switchActiveTeam(teamId) {
+            const team = portalState.teams.find(t => t.id === teamId);
+            if (!team) return;
+            portalState.activeTeamId = team.id;
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Active team switched to "${team.name}".`);
+        }
+
+        function updateTeamLeader(teamId, leaderName) {
+            const team = portalState.teams.find(t => t.id === teamId);
+            if (!team) return;
+            const prev = getTeamLeaderDisplay(team);
+            team.leaderName = leaderName;
+
+            if (leaderName && leaderName.startsWith('@')) {
+                const handle = leaderName.slice(1).toLowerCase();
+                const member = portalState.users.find(u => u.username.toLowerCase() === handle);
+                if (member) {
+                    member.status = 'approved';
+                    member.teamId = team.id;
+                }
+            }
+
+            portalState.messages.push({
+                id: 'msg-' + Date.now(),
+                teamId: team.id,
+                sender: 'Hardik (CEO)',
+                isLeader: true,
+                time: getCurrentTime(),
+                text: `Team Leader for "${team.name}" changed from ${prev} to ${getTeamLeaderDisplay(team)}.`,
+                image: null,
+                imageName: '',
+                codeSnippet: ''
+            });
+
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Updated leader for "${team.name}" to ${getTeamLeaderDisplay(team)}.`);
+        }
+
+        function deleteTeam(teamId) {
+            const team = portalState.teams.find(t => t.id === teamId);
+            if (!team) return;
+
+            const deletedName = team.name;
+            portalState.teams = portalState.teams.filter(t => t.id !== teamId);
+            portalState.messages = portalState.messages.filter(m => m.teamId !== teamId);
+
+            if (portalState.teams.length === 0) {
+                portalState.teams.push({ id: 'team-core-platform', name: 'Core Platform', leaderName: 'Hardik' });
+            }
+
+            const fallbackTeam = portalState.teams[0];
+            if (portalState.activeTeamId === teamId) {
+                portalState.activeTeamId = fallbackTeam.id;
+            }
+
+            portalState.users.forEach(u => {
+                if (u.teamId === teamId) {
+                    u.teamId = fallbackTeam.id;
+                }
+            });
+
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Deleted team "${deletedName}".`);
+        }
+
+        function approvePendingUser(username, teamId, assignAsManager) {
+            const user = portalState.users.find(u => u.username === username);
+            if (!user) return;
+            const team = portalState.teams.find(t => t.id === teamId) || getActiveTeam();
+
+            user.status = 'approved';
+            user.teamId = team.id;
+            user.isManager = Boolean(assignAsManager);
+            portalState.activeTeamId = team.id;
+
+            portalState.messages.push({
+                id: 'msg-' + Date.now(),
+                teamId: team.id,
+                sender: 'Hardik (CEO)',
+                isLeader: true,
+                time: getCurrentTime(),
+                text: `@${user.username} was approved into "${team.name}"${user.isManager ? ' as Manager' : ''}.`,
+                image: null,
+                imageName: '',
+                codeSnippet: ''
+            });
+
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Approved @${user.username} into "${team.name}".`);
+        }
+
+        function rejectPendingUser(username) {
+            const user = portalState.users.find(u => u.username === username);
+            if (!user) return;
+            user.status = 'rejected';
+            user.teamId = null;
+            user.isManager = false;
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Rejected @${user.username}.`);
+        }
+
+        function reassignMemberTeam(username, teamId) {
+            const user = portalState.users.find(u => u.username === username);
+            const team = portalState.teams.find(t => t.id === teamId);
+            if (!user || !team) return;
+
+            user.status = 'approved';
+            user.teamId = team.id;
+            portalState.activeTeamId = team.id;
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(`Moved @${user.username} to "${team.name}".`);
+        }
+
+        function toggleManagerStatus(username) {
+            const user = portalState.users.find(u => u.username === username);
+            if (!user) return;
+            user.isManager = !user.isManager;
+            persistPortalState();
+            renderCeoDashboard();
+            showToast(user.isManager ? `Promoted @${user.username} to Manager.` : `Demoted @${user.username} from Manager.`);
+        }
+
+        function removeMemberFromPortal(username) {
+            const user = portalState.users.find(u => u.username === username);
+            if (!user) return;
+
+            const team = portalState.teams.find(t => t.id === user.teamId) || getActiveTeam();
+            if ((team.leaderName || '').toLowerCase() === `@${username}`.toLowerCase()) {
+                team.leaderName = 'Hardik';
+            }
+
+            user.status = 'removed';
+            user.isManager = false;
+
+            if (portalState.session && portalState.session.role === 'member' && portalState.session.username === username) {
+                portalState.session = null;
+            }
+
+            portalState.messages.push({
+                id: 'msg-' + Date.now(),
+                teamId: team.id,
+                sender: 'Hardik (CEO)',
+                isLeader: true,
+                time: getCurrentTime(),
+                text: `@${user.username} was removed by the CEO.`,
+                image: null,
+                imageName: '',
+                codeSnippet: ''
+            });
+
+            persistPortalState();
+            renderCeoDashboard();
+            syncHeaderSession();
+            showToast(`Removed @${user.username}.`);
+        }
+
+        function deleteSingleMessage(messageId) {
+            portalState.messages = portalState.messages.filter(m => m.id !== messageId);
+            persistPortalState();
+            renderCeoDashboard();
+            if (!document.getElementById('view-workspace').classList.contains('hidden')) {
+                renderTeamWorkspace();
+            }
+            showToast('Message deleted.');
+        }
+
+        function clearActiveTeamChat() {
+            const activeTeam = getActiveTeam();
+            portalState.messages = portalState.messages.filter(m => m.teamId !== activeTeam.id);
+            portalState.messages.push({
+                id: 'msg-clear-' + Date.now(),
+                teamId: activeTeam.id,
+                sender: 'Hardik (CEO)',
+                isLeader: true,
+                time: getCurrentTime(),
+                text: `Chat cleared for "${activeTeam.name}".`,
+                image: null,
+                imageName: '',
+                codeSnippet: ''
+            });
+            persistPortalState();
+            renderCeoDashboard();
+            if (!document.getElementById('view-workspace').classList.contains('hidden')) {
+                renderTeamWorkspace();
+            }
+            showToast(`Cleared chat for "${activeTeam.name}".`);
+        }
+
+        function enterWorkspaceAsCeo() {
+            portalState.session = { role: 'ceo', username: 'Hardik' };
+            persistPortalState();
+            navigateTo('workspace');
+        }
+
+        function renderCeoDashboard() {
+            const activeTeam = getActiveTeam();
+            const pendingUsers = portalState.users.filter(u => u.status === 'pending');
+            const approvedUsers = portalState.users.filter(u => u.status === 'approved');
+            const inactiveUsers = portalState.users.filter(u => u.status === 'removed' || u.status === 'rejected');
+
+            document.getElementById('ceo-pending-count').textContent = `${pendingUsers.length} Pending`;
+            document.getElementById('ceo-team-count').textContent = `${portalState.teams.length} ${portalState.teams.length === 1 ? 'Team' : 'Teams'}`;
+            document.getElementById('ceo-members-count').textContent = `${approvedUsers.length} Approved`;
+
+            // 1. Pending Approvals
+            const pendingBox = document.getElementById('ceo-pending-container');
+            if (pendingUsers.length === 0) {
+                pendingBox.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">No pending accounts waiting for approval.</div>`;
+            } else {
+                const teamSelectHtml = portalState.teams.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
+                pendingBox.innerHTML = pendingUsers.map(u => `
+                    <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">@${escapeHtml(u.username)}</div>
+                            <div class="text-xs font-mono text-slate-600">${escapeHtml(u.gmail)}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="sel-team-${escapeHtml(u.username)}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+                                ${teamSelectHtml}
+                            </select>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="chk-mgr-${escapeHtml(u.username)}" class="rounded border-slate-300 text-blue-600">
+                                <span>Assign as Manager</span>
+                            </label>
+                            <button type="button" onclick="approvePendingUser('${escapeHtml(u.username)}', document.getElementById('sel-team-${escapeHtml(u.username)}').value, document.getElementById('chk-mgr-${escapeHtml(u.username)}').checked)"
+                                class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors">
+                                Approve
+                            </button>
+                            <button type="button" onclick="rejectPendingUser('${escapeHtml(u.username)}')"
+                                class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition-colors">
+                                Reject
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 2. Teams List
+            const teamsBox = document.getElementById('ceo-teams-container');
+            const leaderChoices = ['Hardik', ...approvedUsers.map(u => `@${u.username}`)];
+            teamsBox.innerHTML = portalState.teams.map(t => {
+                const isActive = t.id === activeTeam.id;
+                const optionsHtml = leaderChoices.map(choice => {
+                    const selected = (t.leaderName || '').toLowerCase() === choice.toLowerCase() ? 'selected' : '';
+                    return `<option value="${escapeHtml(choice)}" ${selected}>${escapeHtml(choice)}</option>`;
+                }).join('');
+
+                return `
+                    <div class="p-4 rounded-2xl ${isActive ? 'bg-blue-50/50 border-2 border-blue-200' : 'bg-slate-50 border border-slate-200/80'} flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-extrabold text-slate-900">${escapeHtml(t.name)}</span>
+                                ${isActive ? '<span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-mono font-bold uppercase">Active</span>' : ''}
+                            </div>
+                            <div class="text-xs text-slate-600">
+                                Leader: <span class="font-bold text-slate-900">${escapeHtml(getTeamLeaderDisplay(t))}</span>
+                                &bull; Managers: <span class="font-semibold text-teal-700">${escapeHtml(getTeamManagersDisplay(t))}</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${!isActive ? `
+                                <button type="button" onclick="switchActiveTeam('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-blue-700 text-xs font-semibold transition-colors">
+                                    Switch Active
+                                </button>
+                            ` : ''}
+                            <select aria-label="Leader for ${escapeHtml(t.name)}" onchange="updateTeamLeader('${escapeHtml(t.id)}', this.value)"
+                                class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+                                <option value="" ${!t.leaderName ? 'selected' : ''}>No Leader</option>
+                                ${optionsHtml}
+                            </select>
+                            ${t.leaderName ? `
+                                <button type="button" onclick="updateTeamLeader('${escapeHtml(t.id)}', '')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-amber-800 text-xs font-semibold transition-colors">
+                                    Remove Leader
+                                </button>
+                            ` : ''}
+                            <button type="button" onclick="deleteTeam('${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition-colors">
+                                Delete Team
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 3. Approved & Removed/Rejected Members
+            const membersBox = document.getElementById('ceo-members-container');
+            const approvedHtml = approvedUsers.map(u => {
+                const memberTeam = portalState.teams.find(t => t.id === u.teamId) || activeTeam;
+                const teamOpts = portalState.teams.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === memberTeam.id ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-bold text-slate-900 truncate">@${escapeHtml(u.username)}</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-700 text-[10px] font-mono font-semibold">${escapeHtml(memberTeam.name)}</span>
+                                ${u.isManager ? '<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-mono font-bold uppercase">Manager</span>' : ''}
+                            </div>
+                            <div class="text-xs font-mono text-slate-500 truncate">${escapeHtml(u.gmail)}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select aria-label="Team for ${escapeHtml(u.username)}" onchange="reassignMemberTeam('${escapeHtml(u.username)}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+                                ${teamOpts}
+                            </select>
+                            <button type="button" onclick="toggleManagerStatus('${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-teal-50 border border-slate-200 text-teal-700 text-xs font-semibold transition-colors">
+                                ${u.isManager ? 'Demote Manager' : 'Make Manager'}
+                            </button>
+                            <button type="button" onclick="updateTeamLeader('${escapeHtml(memberTeam.id)}', '@${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-blue-700 text-xs font-semibold transition-colors">
+                                Make Leader
+                            </button>
+                            <button type="button" onclick="removeMemberFromPortal('${escapeHtml(u.username)}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition-colors">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const inactiveHtml = inactiveUsers.length > 0 ? `
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Removed / Rejected (${inactiveUsers.length})</div>
+                    ${inactiveUsers.map(u => `
+                        <div class="p-3 rounded-2xl bg-rose-50/50 border border-rose-200/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold text-slate-800">@${escapeHtml(u.username)}</span>
+                                <span class="ml-1.5 text-[10px] font-mono uppercase text-rose-700">[${escapeHtml(u.status)}]</span>
+                            </div>
+                            <button type="button" onclick="approvePendingUser('${escapeHtml(u.username)}', '${escapeHtml(activeTeam.id)}', false)" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:text-teal-700">
+                                Approve
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            membersBox.innerHTML = (approvedHtml || `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">No approved members yet.</div>`) + inactiveHtml;
+
+            // 4. Active Team Messages Moderation
+            const teamMsgs = portalState.messages.filter(m => m.teamId === activeTeam.id);
+            const msgsBox = document.getElementById('ceo-messages-container');
+            msgsBox.innerHTML = teamMsgs.length > 0 ? teamMsgs.map(m => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
+                    <div class="min-w-0 space-y-0.5">
+                        <div class="text-xs font-bold text-slate-900">${escapeHtml(m.sender)} <span class="text-[10px] font-mono text-slate-400">${escapeHtml(m.time)}</span></div>
+                        <p class="text-xs text-slate-600 break-words">${escapeHtml(m.text || (m.codeSnippet ? '[Website Code Snippet]' : '[Picture]'))}</p>
+                    </div>
+                    <button type="button" onclick="deleteSingleMessage('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-[11px] font-semibold text-rose-700 shrink-0">
+                        Delete
+                    </button>
+                </div>
+            `).join('') : `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">No messages in "${escapeHtml(activeTeam.name)}".</div>`;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ===============================================================
+        // APPROVED TEAM WORKSPACE (CHAT, PICTURES & CODE SNIPPETS)
+        // ===============================================================
+        function toggleSnippetDrawer(forceOpen) {
+            const drawer = document.getElementById('ws-snippet-drawer');
+            if (!drawer) return;
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !shouldOpen);
+            if (shouldOpen) {
+                setTimeout(() => document.getElementById('ws-snippet-input').focus(), 30);
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function handleImageFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                stagedImageDataUrl = e.target.result;
+                stagedImageName = file.name;
+                document.getElementById('staged-image-thumb').src = stagedImageDataUrl;
+                document.getElementById('staged-image-name').textContent = file.name;
+                document.getElementById('staged-image-bar').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearStagedImage() {
+            stagedImageDataUrl = null;
+            stagedImageName = '';
+            document.getElementById('ws-image-input').value = '';
+            document.getElementById('staged-image-bar').classList.add('hidden');
+        }
+
+        function handleSendTeamMessage(event) {
+            event.preventDefault();
+            if (!portalState.session) return;
+
+            const msgInput = document.getElementById('ws-message-input');
+            const snippetInput = document.getElementById('ws-snippet-input');
+            const text = msgInput.value.trim();
+            const codeSnippet = snippetInput ? snippetInput.value.trim() : '';
+
+            if (!text && !stagedImageDataUrl && !codeSnippet) return;
+
+            const isCeo = portalState.session.role === 'ceo';
+            const member = !isCeo
+                ? portalState.users.find(u => u.username === portalState.session.username && u.status === 'approved')
+                : null;
+
+            const team = member
+                ? (portalState.teams.find(t => t.id === member.teamId) || getActiveTeam())
+                : getActiveTeam();
+
+            portalState.activeTeamId = team.id;
+
+            const senderLabel = isCeo
+                ? 'Hardik (CEO)'
+                : `@${portalState.session.username}${member && member.isManager ? ' (Manager)' : ''}`;
+
+            portalState.messages.push({
+                id: 'msg-' + Date.now(),
+                teamId: team.id,
+                sender: senderLabel,
+                isLeader: isCeo,
+                time: getCurrentTime(),
+                text,
+                image: stagedImageDataUrl,
+                imageName: stagedImageName,
+                codeSnippet
+            });
+
+            persistPortalState();
+            msgInput.value = '';
+            if (snippetInput) snippetInput.value = '';
+            toggleSnippetDrawer(false);
+            clearStagedImage();
+            renderTeamWorkspace();
+
+            const feed = document.getElementById('ws-chat-feed');
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function copyCodeSnippet(buttonEl) {
+            const codeNode = buttonEl.closest('[data-snippet-block]')?.querySelector('pre code');
+            if (!codeNode) return;
+            const temp = document.createElement('textarea');
+            temp.value = codeNode.textContent;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Code snippet copied.');
+        }
+
+        function renderTeamWorkspace() {
+            const isCeo = Boolean(portalState.session && portalState.session.role === 'ceo');
+            const member = !isCeo && portalState.session
+                ? portalState.users.find(u => u.username === portalState.session.username && u.status === 'approved')
+                : null;
+
+            const activeTeam = member
+                ? (portalState.teams.find(t => t.id === member.teamId) || getActiveTeam())
+                : getActiveTeam();
+
+            document.getElementById('ws-added-banner').textContent = member
+                ? `You are added into this team${member.isManager ? ' • Manager' : ''}`
+                : 'You are added into this team • CEO View';
+            document.getElementById('ws-team-heading').textContent = activeTeam.name;
+            document.getElementById('ws-meta-team').textContent = activeTeam.name;
+            document.getElementById('ws-meta-leader').textContent = getTeamLeaderDisplay(activeTeam);
+            document.getElementById('ws-meta-managers').textContent = getTeamManagersDisplay(activeTeam);
+
+            const clearBtn = document.getElementById('ws-ceo-clear-btn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !isCeo);
+
+            const teamMembers = portalState.users.filter(u => u.status === 'approved' && u.teamId === activeTeam.id);
+            document.getElementById('ws-member-count').textContent = `${teamMembers.length} ${teamMembers.length === 1 ? 'Member' : 'Members'}`;
+
+            const membersList = document.getElementById('ws-members-list');
+            membersList.innerHTML = teamMembers.length > 0 ? teamMembers.map(u => {
+                const isSelf = member && member.username === u.username;
+                const isLeader = (activeTeam.leaderName || '').toLowerCase() === `@${u.username}`.toLowerCase();
+                return `
+                    <div class="p-3 rounded-2xl ${isSelf ? 'bg-blue-50/70 border border-blue-200' : 'bg-slate-50 border border-slate-200/70'} flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-900 truncate">@${escapeHtml(u.username)} ${isSelf ? '(You)' : ''}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${isLeader ? 'Team Leader' : (u.isManager ? 'Manager' : 'Member')}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded ${u.isManager ? 'bg-teal-100 text-teal-800' : 'bg-slate-200/70 text-slate-600'} text-[10px] font-mono uppercase shrink-0">
+                            ${u.isManager ? 'Manager' : 'Member'}
+                        </span>
+                    </div>
+                `;
+            }).join('') : `<div class="p-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500 text-center">No approved members assigned to this team yet.</div>`;
+
+            const currentSender = isCeo
+                ? 'Hardik (CEO)'
+                : (member ? `@${member.username}${member.isManager ? ' (Manager)' : ''}` : '');
+
+            const teamMessages = portalState.messages.filter(m => m.teamId === activeTeam.id);
+            const feed = document.getElementById('ws-chat-feed');
+
+            feed.innerHTML = teamMessages.map(m => {
+                const mine = m.sender === currentSender;
+                const imgHtml = m.image ? `
+                    <div class="mt-2.5 rounded-2xl overflow-hidden border border-slate-200 bg-white">
+                        <img src="${m.image}" alt="${escapeHtml(m.imageName || 'Shared picture')}" class="max-h-72 w-auto object-contain mx-auto bg-slate-50">
+                        ${m.imageName ? `<div class="px-3 py-1.5 bg-slate-50 border-t border-slate-100 text-[11px] font-mono text-slate-500">${escapeHtml(m.imageName)}</div>` : ''}
+                    </div>
+                ` : '';
+
+                const snippetHtml = m.codeSnippet ? `
+                    <div data-snippet-block class="mt-2.5 rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 text-slate-100 text-left">
+                        <div class="px-3 py-1.5 bg-slate-800 border-b border-slate-700 flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-teal-300">Website Snippet</span>
+                            <button type="button" onclick="copyCodeSnippet(this)" class="text-[11px] font-semibold text-slate-200 hover:text-white">
+                                Copy
+                            </button>
+                        </div>
+                        <pre class="p-3 overflow-x-auto text-xs font-mono leading-relaxed"><code>${escapeHtml(m.codeSnippet)}</code></pre>
+                    </div>
+                ` : '';
+
+                const delBtn = isCeo ? `
+                    <button type="button" onclick="deleteSingleMessage('${escapeHtml(m.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 ml-1">
+                        Delete
+                    </button>
+                ` : '';
+
+                return `
+                    <div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-2 mb-1 px-1">
+                            <span class="text-xs font-bold ${m.isLeader ? 'text-blue-700' : 'text-slate-700'}">${escapeHtml(m.sender)}</span>
+                            <span class="text-[10px] font-mono text-slate-400">${escapeHtml(m.time)}</span>
+                            ${delBtn}
+                        </div>
+                        <div class="max-w-[90%] sm:max-w-[78%] rounded-2xl px-4 py-3 ${mine ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-800'} shadow-2xs">
+                            ${m.text ? `<p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(m.text)}</p>` : ''}
+                            ${imgHtml}
+                            ${snippetHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ===============================================================
+        // INITIAL BOOTSTRAP
+        // ===============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            persistPortalState();
+
+            if (portalState.session && portalState.session.role === 'ceo') {
+                navigateTo('ceo');
+            } else if (portalState.session && portalState.session.role === 'member') {
+                const activeMember = portalState.users.find(
+                    u => u.username === portalState.session.username && u.status === 'approved'
+                );
+                if (activeMember) {
+                    portalState.activeTeamId = activeMember.teamId || getActiveTeam().id;
+                    persistPortalState();
+                    navigateTo('workspace');
+                } else {
+                    portalState.session = null;
+                    persistPortalState();
+                    navigateTo('portal');
+                }
+            } else {
+                navigateTo('portal');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
